@@ -1,6 +1,6 @@
 ---
 name: kubevirt
-description: 'The `kubevirt:` deploy SUBSTRATE (7th): `kind: kubevirt` templates +
+description: 'The `kubevirt:` deploy SUBSTRATE (6th): `kind: kubevirt` templates +
   `kubevirt:`/`target: kubevirt` deploys, the VirtualMachine CR lifecycle (DataVolume,
   runStrategy, VMI Ready + AgentConnected, managed `virtctl port-forward` SSH), instancetype,
   snapshots, live migration, GPU host-device passthrough, and nested virtualisation via a
@@ -9,7 +9,7 @@ description: 'The `kubevirt:` deploy SUBSTRATE (7th): `kind: kubevirt` templates
   authoring or troubleshooting any `kind: kubevirt` entity/deploy.'
 ---
 
-# KubeVirt — the 7th charly deploy substrate
+# KubeVirt — the 6th charly deploy substrate
 
 `kubevirt:` is a **deploy SUBSTRATE**: it is the venue a deploy runs on, exactly
 like `pod:`, `vm:`, `kubernetes:`, `local:`, and `kindcluster:`. It is

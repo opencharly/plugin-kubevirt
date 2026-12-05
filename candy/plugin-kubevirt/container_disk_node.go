@@ -41,7 +41,7 @@ func containerDiskNodeAlias(node *spec.Deploy, name, kubeContext string) string 
 	} else if i := strings.LastIndexByte(name, '.'); i >= 0 {
 		// An in-substrate member (a dotted name) is owned by the name before the
 		// last dot; a dotted deploy key of the form deploy.member mirrors the same
-		// owner (the plugin-adb androidParentContainer precedent).
+		// owner.
 		owner = name[:i]
 	}
 	if owner != "" {

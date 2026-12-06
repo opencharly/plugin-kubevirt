@@ -45,7 +45,9 @@ func TestPortForwardSupervisorCmd_RuntimeRestartAndGroupKill(t *testing.T) {
 		t.Skipf("no free port: %v", err)
 	}
 	port := l.Addr().(*net.TCPAddr).Port
-	l.Close()
+	if err := l.Close(); err != nil {
+		t.Fatalf("closing the port probe: %v", err)
+	}
 
 	dir := t.TempDir()
 	pidFile := filepath.Join(dir, "port-forward.pid")

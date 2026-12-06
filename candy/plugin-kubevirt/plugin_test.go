@@ -1,6 +1,7 @@
 package kubevirt
 
 import (
+	"context"
 	"testing"
 )
 
@@ -15,7 +16,7 @@ func TestNewMeta_BuildsCapabilities(t *testing.T) {
 	}
 	// Describe is where all fallible reflection + schema compilation happens; it must
 	// succeed for the plugin to register.
-	caps, err := meta.Describe(nil, nil)
+	caps, err := meta.Describe(context.TODO(), nil)
 	if err != nil {
 		t.Fatalf("Describe: %v", err)
 	}

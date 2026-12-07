@@ -357,10 +357,11 @@ func TestRenderVirtualMachine_GpuDeviceName(t *testing.T) {
 }
 
 // TestRenderVirtualMachine_HostDevices asserts host-device passthrough renders
-// spec.domain.devices.hostDevices. It is the ONLY way a guest gets its own /dev/kvm,
-// which is what nested virtualisation needs — a CPU feature alone is not enough.
-// deviceName is required; name is optional and omitted when unset so KubeVirt's own
-// default (deviceName) applies.
+// spec.domain.devices.hostDevices for PCI/MDEV/USB devices the cluster's device plugin
+// advertises. It is NOT the nested-virtualisation route: a guest's own /dev/kvm comes
+// from `cpu.model: host-passthrough`, whose kernel loads kvm_amd/kvm_intel and creates
+// the device. deviceName is required; name is optional and omitted when unset so
+// KubeVirt's own default (deviceName) applies.
 func TestRenderVirtualMachine_HostDevices(t *testing.T) {
 	kv := kubevirtSpec{
 		Source: kubevirtSource{Kind: "container_disk", Image: "img"},

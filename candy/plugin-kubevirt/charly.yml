@@ -32,7 +32,7 @@ plugin-kubevirt:
             plugin owns the physical card; no host arbiter). Host devices
             (`devices.host_devices`) render to spec.domain.devices.hostDevices for
             PCI/MDEV/USB passthrough; nested virtualisation is NOT this field — a guest's
-            /dev/kvm comes from `cpu.model: host-passthrough` (MEASURED). The R10
+            /dev/kvm comes from `cpu.model: host-passthrough`. The R10
             consumers are the check-kubevirt-operator + check-kubevirt-vm beds.
         plugin:
             providers:

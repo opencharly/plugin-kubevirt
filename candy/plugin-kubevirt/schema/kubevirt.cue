@@ -31,6 +31,9 @@
 
 // #KubeVirtInput is the `kubevirt` verb's plugin_input: the method name plus its
 // method-exclusive modifiers.
+
+import "github.com/opencharly/spec/schema"
+
 #KubeVirtInput: {
 	// method — the kubevirt method name; the verb's PRIMARY input field, so
 	// `kubevirt: vm` desugars to {method: "vm"}.

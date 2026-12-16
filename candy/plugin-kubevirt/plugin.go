@@ -68,6 +68,7 @@ func NewMeta() pb.PluginMetaServer {
 				Word:       "kubevirt",
 				Structural: true,
 				Validates:  true,
+				InputDef:   "#KubevirtValue",
 				DeployTraits: &spec.DeployTraits{
 					Venue:                "ssh",
 					ImageBacked:          true,

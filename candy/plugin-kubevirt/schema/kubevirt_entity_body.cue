@@ -69,7 +69,7 @@
 	affinity?: {...}
 	migration?: #KubevirtMigration @go(Migration,optional=nillable)
 	snapshot?:  [...#KubevirtSnapshot] @go(Snapshots)
-}
+} @go(-)
 
 // 4-way discriminated union on source.kind; each arm pins kind, requires its
 // fields, forbids cross-branch fields via _|_, and is CLOSED.
@@ -133,7 +133,7 @@
 	threads?: int & >=1 @go(,type=int)
 	model?:   string @go(Model)
 	dedicated_cpu_placement?: bool @go(DedicatedCPUPlacement)
-}
+} @go(-)
 
 #KubevirtFirmware: {
 	// bootloader selects BIOS or UEFI. Required-with-default so the efi-secure
@@ -144,7 +144,7 @@
 	if efi_secure_boot == true {
 		bootloader: "efi"
 	}
-}
+} @go(-)
 
 #KubevirtDevices: {
 	// autoattach_* mirror the KubeVirt autoattach toggles.
@@ -163,12 +163,12 @@
 	host_devices?: [...#KubevirtHostDevice]
 	inputs?: [...#KubevirtInput]
 	watchdog?: #KubevirtWatchdog @go(Watchdog,optional=nillable)
-}
+} @go(-)
 
 #KubevirtInput: {
 	type: or(_kubevirtInputTypeWord)
 	bus?: or(_busWord)
-}
+} @go(-)
 
 #KubevirtHostDevice: {
 	// device_name is the resource the cluster's device plugin advertises, without its
@@ -176,17 +176,17 @@
 	device_name: string
 	// name is the device's label inside the guest; KubeVirt defaults it to device_name.
 	name?: string
-}
+} @go(-)
 
 #KubevirtWatchdog: {
 	model: or(_kubevirtWatchdogModelWord)
 	action?: or(_kubevirtWatchdogActionWord)
-}
+} @go(-)
 
 #KubevirtGPU: {
 	resource_name?: string & !="" @go(ResourceName)
 	device_name?:   string & !="" @go(DeviceName)
-}
+} @go(-)
 
 #KubevirtNetwork: {
 	// pod is the default KubeVirt network (a masquerade interface over the pod net).
@@ -194,34 +194,33 @@
 	model?:     *"virtio" | or(_kubevirtNetworkModelWord) @go(Model)
 	// ports declare named ports on the interface (informational for a Service).
 	ports?: [...#KubevirtPort]
-}
+} @go(-)
 
 #KubevirtPort: {
 	name?: string
 	port:  int & >=1 & <=65535 @go(,type=int)
 	protocol?: *"TCP" | "UDP" @go(Protocol)
-}
+} @go(-)
 
 #KubevirtMigration: {
 	allow_auto_converge?: bool   @go(AllowAutoConverge)
 	allow_post_copy?:     bool   @go(AllowPostCopy)
 	bandwidth_per_migration?: string @go(BandwidthPerMigration)
 	completion_timeout_seconds?: int @go(CompletionTimeoutSeconds,type=int)
-}
+} @go(-)
 
 #KubevirtSnapshot: {
 	name: string & !=""
 	description?: string
 	// snapshot_class names the VolumeSnapshotClass; empty → the cluster default.
 	snapshot_class?: string @go(SnapshotClass)
-}
+} @go(-)
 
 // --- vocabulary tables (S3) --------------------------------------------------
 // Every closed set of words is a table keyed by word, `<x>Word` is derived from it,
 // and the enum an author meets is `or(<x>Word)` — so the table and the enum cannot
 // disagree and a new word is ONE row here. `@vocab` names the owner (§3.1): these sets are
-// compiled into THIS plugin's module since opencharly/spec#304 unit 6 moved them with the body,
-// so the owner is `plugin-substrate`.
+// compiled into this plugin's module, so the owner is `plugin-kubevirt`.
 //
 // Each table is named after its word when that name is unique in the schema, and
 // `<definition><Field>` when it is not; the comment above it names its site.
